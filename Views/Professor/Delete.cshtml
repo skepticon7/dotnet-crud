@@ -1,0 +1,14 @@
+﻿@model Revision.Models.Professor
+@{
+    ViewBag.Title = "Delete Professor";
+}
+
+<h1>Delete Professor</h1>
+
+<p>Are you sure you want to delete @Model.Name?</p>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit">Yes, Delete</button>
+    <a asp-action="Index">Cancel</a>
+</form>

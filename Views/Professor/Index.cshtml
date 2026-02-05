@@ -1,0 +1,32 @@
+﻿@model IEnumerable<Revision.Models.Professor>
+
+
+<h1>@ViewBag.Title</h1>
+
+<a asp-action="Create">Add New Professor</a>
+
+<table>
+    <thead>
+    <tr>
+        <th>Id</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var prof in Model)
+    {
+        <tr>
+            <td>@prof.Id</td>
+            <td>@prof.Name</td>
+            <td>@prof.Salary</td>
+            <td>
+                <a asp-action="Detail" asp-route-id="@prof.Id">Details</a> |
+                <a asp-action="Edit" asp-route-id="@prof.Id">Edit</a> |
+                <a asp-action="Delete" asp-route-id="@prof.Id">Delete</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
